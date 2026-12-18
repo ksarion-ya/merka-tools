@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Время восхода, заката и длина светового дня для любого города и даты. Удобно для фотографов, садоводов и планирования работ.">
+<link rel="canonical" href="https://ksarion-ya.github.io/merka-tools/sun.html">
+<meta property="og:title" content="Восход, закат и световой день — Мерка">
+<meta property="og:description" content="Время восхода и заката для любого города и даты.">
+<title>Восход, закат и световой день — Мерка</title>
+<style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f5f5ef;
+      color: #202727;
+      font:
+        16px "Segoe UI",
+        sans-serif;
+    }
+    main {
+      max-width: 1140px;
+      padding: 0 4%;
+      margin: auto;
+    }
+    header,
+    nav,
+    .line,
+    .stats {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    header {
+      padding: 22px 0;
+      border-bottom: 1px solid #d7dbd5;
+      font-size: 23px;
+      font-weight: 800;
+    }
+    i {
+      background: #234fdf;
+      display: inline-block;
+      width: 32px;
+      height: 23px;
+      vertical-align: middle;
+      border-radius: 4px;
+      background-image: repeating-linear-gradient(115deg, transparent 0 7px, #f5f5ef 7px 9px);
+    }
+    small,
+    label,
+    summary {
+      font-size: 14px;
+      font-weight: 500;
+      color: #5d686b;
+    }
+    h1 {
+      font-size: clamp(27px, 4vw, 42px);
+      letter-spacing: -1.5px;
+      margin: 28px 0 8px;
+    }
+    p {
+      color: #5b6567;
+      line-height: 1.55;
+      margin: 0 0 24px;
+    }
+    article {
+      display: grid;
+      grid-template-columns: 345px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    form,
+    section {
+      background: white;
+      border: 1px solid #dfe2db;
+      border-radius: 18px;
+      padding: 22px;
+      min-width: 0;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 0;
+    }
+    h3 {
+      font-size: 17px;
+      border-top: 1px solid #e0e3e2;
+      padding-top: 18px;
+      margin: 18px 0 10px;
+    }
+    input,
+    button {
+      border-radius: 9px;
+      font: inherit;
+      padding: 11px;
+      min-width: 0;
+    }
+    input {
+      border: 1px solid #cfd6d6;
+      width: 100%;
+      color: inherit;
+      background: #fafbf9;
+      margin-top: 5px;
+    }
+    button {
+      border: 0;
+      background: #edf2ff;
+      color: #204ecb;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover {
+      filter: brightness(0.94);
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      flex: 1;
+    }
+    .line > *:nth-child(2) {
+      flex: 0.55;
+    }
+    .line input {
+      flex: 1;
+    }
+    #parts button {
+      color: #6c7476;
+      background: transparent;
+      font-size: 20px;
+      padding: 7px;
+    }
+    #add,
+    form button[type="submit"] {
+      margin-top: 12px;
+      width: 100%;
+    }
+    form button[type="submit"] {
+      background: #244fdf;
+      color: white;
+      padding: 14px;
+      font-size: 16px;
+    }
+    .stats {
+      margin: 24px 0;
+      background: #eef3ff;
+      padding: 16px;
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+    .stats b {
+      display: block;
+      font-size: clamp(19px, 2vw, 27px);
+      margin-top: 4px;
+      color: #17399c;
+    }
+    .bar {
+      display: flex;
+      height: 42px;
+      margin: 9px 0 6px;
+      border-radius: 6px;
+      overflow: hidden;
+      background: repeating-linear-gradient(-45deg, #e3e6eb 0 4px, #f4f5f7 4px 8px);
+    }
+    .bar span {
+      background: #2855d9;
+      box-shadow: inset -1px 0 white;
+      color: white;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .bar span:nth-child(even) {
+      background: #4674f4;
+    }
+    .row {
+      margin: 20px 0;
+      break-inside: avoid;
+    }
+    .row small {
+      overflow-wrap: anywhere;
+    }
+    details {
+      margin: 24px 0 44px;
+    }
+    summary {
+      cursor: pointer;
+      color: #224bc6;
+    }
+    details p {
+      margin-top: 10px;
+    }
+    #error {
+      color: #af3016;
+    }
+    nav {
+      flex-wrap: wrap;
+    }
+    @media (max-width: 820px) {
+      article {
+        grid-template-columns: 1fr;
+      }
+      form,
+      section {
+        padding: 16px;
+      }
+      header small {
+        font-size: 12px;
+      }
+    }
+    @media print {
+      body {
+        background: white;
+      }
+      article {
+        display: block;
+      }
+      form,
+      button,
+      details,
+      header,
+      main > p {
+        display: none;
+      }
+      * {
+        print-color-adjust: exact;
+      }
+      section {
+        border: 0;
+        padding: 0;
+      }
+    }
+    .tabs {
+      justify-content: flex-start;
+      margin-top: 20px;
+      gap: 5px;
+    }
+    .tabs a {
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: #39475b;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .tabs a[aria-current] {
+      background: #202727;
+      color: white;
+    }
+    a {
+      color: #204ecb;
+    }
+    #scheme {
+      width: 100%;
+      display: block;
+      margin: 22px 0;
+    }
+    .stats small {
+      flex: 1;
+      min-width: 90px;
+    }
+    textarea {
+      width: 100%;
+    }
+    #marks {
+      max-height: 160px;
+      overflow: auto;
+      line-height: 1.7;
+    }
+    #transfer {
+      display: inline-block;
+      margin-top: 16px;
+    }
+    @media print {
+      .tabs,
+      #transfer {
+        display: none;
+      }
+      #marks {
+        max-height: none;
+        overflow: visible;
+      }
+    }
+    @media (max-width: 420px) {
+      .tabs a {
+        font-size: 13px;
+        padding: 9px;
+      }
+      header {
+        flex-wrap: wrap;
+      }
+    }
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.total{font-size:clamp(26px,4vw,38px);font-weight:800;color:#17399c;margin:6px 0}@media(max-width:600px){.field-row{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<main>
+<header><span><i></i> Мерка</span><small>Инструменты для мастерской</small></header>
+<nav class="tabs"><a href="index.html">Линейный раскрой</a><a href="fence.html">Штакетник</a><a href="print.html">3D-печать</a><a href="tile.html">Плитка</a><a href="paint.html">Краска</a><a href="concrete.html">Бетон</a><a href="wallpaper.html">Обои</a><a href="sun.html" aria-current="page">Солнце</a><a href="guides/">Статьи</a></nav>
+<h1>Восход, закат и световой день</h1>
+<p>Время восхода и заката для выбранного города и даты. Расчёт приближённый, погрешность — около минуты.</p>
+<article>
+<form id="form">
+<nav><h2>Место и дата</h2></nav>
+<div class="field-row">
+<label>Город<select id="city"></select></label>
+<label>Дата<input id="date" type="date" required></label>
+</div>
+<div class="field-row">
+<label>Широта, °<input id="lat" type="number" min="-90" max="90" step="0.0001" required></label>
+<label>Долгота, °<input id="lon" type="number" min="-180" max="180" step="0.0001" required></label>
+</div>
+<label>Часовой пояс<input id="tz" required></label>
+<div role="alert" id="error"></div>
+<button type="submit">Рассчитать →</button>
+</form>
+<section><nav><h2>Результат</h2></nav><div id="result" aria-live="polite"></div></section>
+</article>
+<details><summary>Как считается</summary><p>Используется упрощённая астрономическая формула Солнца с поправкой на атмосферную рефракцию (угол −0,833°). Погрешность около минуты. Время показано в часовом поясе выбранного города. За полярным днём и полярной ночью восход и закат не определены.</p></details>
+</main>
+<script>
+const CITIES=[{"n":"Москва","lat":55.7558,"lon":37.6173,"tz":"Europe/Moscow"},{"n":"Санкт-Петербург","lat":59.9343,"lon":30.3351,"tz":"Europe/Moscow"},{"n":"Краснодар","lat":45.0355,"lon":38.9753,"tz":"Europe/Moscow"},{"n":"Екатеринбург","lat":56.8389,"lon":60.6057,"tz":"Asia/Yekaterinburg"},{"n":"Новосибирск","lat":55.0084,"lon":82.9357,"tz":"Asia/Novosibirsk"},{"n":"Владивосток","lat":43.1155,"lon":131.8855,"tz":"Asia/Vladivostok"}];
+const $=id=>document.getElementById(id);
+CITIES.forEach((c,i)=>$('city').append(new Option(c.n,i)));
+$('city').onchange=()=>{const c=CITIES[$('city').value];$('lat').value=c.lat;$('lon').value=c.lon;$('tz').value=c.tz;calculate()};
+const today=new Date();$('date').value=today.toISOString().slice(0,10);
+const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI;
+function sunEvents(y,m,d,lat,lon){
+ const noon=Date.UTC(y,m-1,d,12);
+ const jd=noon/86400000+2440587.5;
+ const n=Math.round(jd-2451545+0.0008);
+ const jStar=n-lon/360;
+ const M=(357.5291+0.98560028*jStar)%360;
+ const C=1.9148*Math.sin(rad(M))+0.02*Math.sin(rad(2*M))+0.0003*Math.sin(rad(3*M));
+ const lam=(M+C+180+102.9372)%360;
+ const jTransit=2451545+jStar+0.0053*Math.sin(rad(M))-0.0069*Math.sin(rad(2*lam));
+ const sinDec=Math.sin(rad(lam))*Math.sin(rad(23.4397));
+ const cosDec=Math.cos(Math.asin(sinDec));
+ const cosW=(Math.sin(rad(-0.833))-Math.sin(rad(lat))*sinDec)/(Math.cos(rad(lat))*cosDec);
+ if(cosW>1)return null;if(cosW<-1)return 'polar';
+ const w=deg(Math.acos(cosW));
+ const toMs=j=>(j-2440587.5)*86400000;
+ return {rise:toMs(jTransit-w/360),set:toMs(jTransit+w/360)};
+}
+function fmt(ms,tz){return new Date(ms).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',timeZone:tz})}
+function calculate(){
+ $('error').textContent='';
+ const [y,m,d]=$('date').value.split('-').map(Number);
+ const lat=+$('lat').value,lon=+$('lon').value,tz=$('tz').value.trim();
+ if(!y||!Number.isFinite(lat)||!Number.isFinite(lon)){$('error').textContent='Проверьте дату и координаты.';return}
+ try{new Date().toLocaleString('ru-RU',{timeZone:tz})}catch(e){$('error').textContent='Неизвестный часовой пояс. Пример: Europe/Moscow.';return}
+ const r=sunEvents(y,m,d,lat,lon);
+ if(r===null){$('result').innerHTML='<p class="total">Солнце не восходит</p><p>Полярная ночь в этом месте в эту дату.</p>';return}
+ if(r==='polar'){$('result').innerHTML='<p class="total">Солнце не заходит</p><p>Полярный день в этом месте в эту дату.</p>';return}
+ const dayH=(r.set-r.rise)/3600000;
+ const hh=Math.floor(dayH),mm=Math.round((dayH-hh)*60);
+ $('result').innerHTML=`<p class="total">${fmt(r.rise,tz)} — ${fmt(r.set,tz)}</p><table><tr><th>Восход</th><td>${fmt(r.rise,tz)}</td></tr><tr><th>Закат</th><td>${fmt(r.set,tz)}</td></tr><tr><th>Световой день</th><td>${hh} ч ${mm} мин</td></tr></table>`;
+}
+$('city').value=0;$('city').onchange();
+$('form').onsubmit=e=>{e.preventDefault();calculate()};
+$('date').onchange=calculate;$('lat').oninput=calculate;$('lon').oninput=calculate;$('tz').oninput=calculate;
+</script>
+</body>
+</html>
