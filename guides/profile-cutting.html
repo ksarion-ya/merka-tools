@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Как рассчитать закупку труб и досок на несколько деталей: пропил, остатки и количество заготовок">
+<link rel="canonical" href="https://ksarion-ya.github.io/merka-tools/guides/profile-cutting.html">
+<meta property="og:title" content="Как рассчитать закупку труб и досок на несколько деталей">
+<meta property="og:description" content="Как рассчитать закупку труб и досок на несколько деталей: пропил, остатки и количество заготовок">
+<title>Как рассчитать закупку труб и досок на несколько деталей</title>
+<style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f5f5ef;
+      color: #202727;
+      font:
+        16px "Segoe UI",
+        sans-serif;
+    }
+    main {
+      max-width: 1140px;
+      padding: 0 4%;
+      margin: auto;
+    }
+    header,
+    nav,
+    .line,
+    .stats {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    header {
+      padding: 22px 0;
+      border-bottom: 1px solid #d7dbd5;
+      font-size: 23px;
+      font-weight: 800;
+    }
+    i {
+      background: #234fdf;
+      display: inline-block;
+      width: 32px;
+      height: 23px;
+      vertical-align: middle;
+      border-radius: 4px;
+      background-image: repeating-linear-gradient(115deg, transparent 0 7px, #f5f5ef 7px 9px);
+    }
+    small,
+    label,
+    summary {
+      font-size: 14px;
+      font-weight: 500;
+      color: #5d686b;
+    }
+    h1 {
+      font-size: clamp(27px, 4vw, 42px);
+      letter-spacing: -1.5px;
+      margin: 28px 0 8px;
+    }
+    p {
+      color: #5b6567;
+      line-height: 1.55;
+      margin: 0 0 24px;
+    }
+    article {
+      display: grid;
+      grid-template-columns: 345px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    form,
+    section {
+      background: white;
+      border: 1px solid #dfe2db;
+      border-radius: 18px;
+      padding: 22px;
+      min-width: 0;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 0;
+    }
+    h3 {
+      font-size: 17px;
+      border-top: 1px solid #e0e3e2;
+      padding-top: 18px;
+      margin: 18px 0 10px;
+    }
+    input,
+    button {
+      border-radius: 9px;
+      font: inherit;
+      padding: 11px;
+      min-width: 0;
+    }
+    input {
+      border: 1px solid #cfd6d6;
+      width: 100%;
+      color: inherit;
+      background: #fafbf9;
+      margin-top: 5px;
+    }
+    button {
+      border: 0;
+      background: #edf2ff;
+      color: #204ecb;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover {
+      filter: brightness(0.94);
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      flex: 1;
+    }
+    .line > *:nth-child(2) {
+      flex: 0.55;
+    }
+    .line input {
+      flex: 1;
+    }
+    #parts button {
+      color: #6c7476;
+      background: transparent;
+      font-size: 20px;
+      padding: 7px;
+    }
+    #add,
+    form button[type="submit"] {
+      margin-top: 12px;
+      width: 100%;
+    }
+    form button[type="submit"] {
+      background: #244fdf;
+      color: white;
+      padding: 14px;
+      font-size: 16px;
+    }
+    .stats {
+      margin: 24px 0;
+      background: #eef3ff;
+      padding: 16px;
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+    .stats b {
+      display: block;
+      font-size: clamp(19px, 2vw, 27px);
+      margin-top: 4px;
+      color: #17399c;
+    }
+    .bar {
+      display: flex;
+      height: 42px;
+      margin: 9px 0 6px;
+      border-radius: 6px;
+      overflow: hidden;
+      background: repeating-linear-gradient(-45deg, #e3e6eb 0 4px, #f4f5f7 4px 8px);
+    }
+    .bar span {
+      background: #2855d9;
+      box-shadow: inset -1px 0 white;
+      color: white;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .bar span:nth-child(even) {
+      background: #4674f4;
+    }
+    .row {
+      margin: 20px 0;
+      break-inside: avoid;
+    }
+    .row small {
+      overflow-wrap: anywhere;
+    }
+    details {
+      margin: 24px 0 44px;
+    }
+    summary {
+      cursor: pointer;
+      color: #224bc6;
+    }
+    details p {
+      margin-top: 10px;
+    }
+    #error {
+      color: #af3016;
+    }
+    nav {
+      flex-wrap: wrap;
+    }
+    @media (max-width: 820px) {
+      article {
+        grid-template-columns: 1fr;
+      }
+      form,
+      section {
+        padding: 16px;
+      }
+      header small {
+        font-size: 12px;
+      }
+    }
+    @media print {
+      body {
+        background: white;
+      }
+      article {
+        display: block;
+      }
+      form,
+      button,
+      details,
+      header,
+      main > p {
+        display: none;
+      }
+      * {
+        print-color-adjust: exact;
+      }
+      section {
+        border: 0;
+        padding: 0;
+      }
+    }
+    .tabs {
+      justify-content: flex-start;
+      margin-top: 20px;
+      gap: 5px;
+    }
+    .tabs a {
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: #39475b;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .tabs a[aria-current] {
+      background: #202727;
+      color: white;
+    }
+    a {
+      color: #204ecb;
+    }
+    #scheme {
+      width: 100%;
+      display: block;
+      margin: 22px 0;
+    }
+    .stats small {
+      flex: 1;
+      min-width: 90px;
+    }
+    textarea {
+      width: 100%;
+    }
+    #marks {
+      max-height: 160px;
+      overflow: auto;
+      line-height: 1.7;
+    }
+    #transfer {
+      display: inline-block;
+      margin-top: 16px;
+    }
+    @media print {
+      .tabs,
+      #transfer {
+        display: none;
+      }
+      #marks {
+        max-height: none;
+        overflow: visible;
+      }
+    }
+    @media (max-width: 420px) {
+      .tabs a {
+        font-size: 13px;
+        padding: 9px;
+      }
+      header {
+        flex-wrap: wrap;
+      }
+    }
+  .article{max-width:760px;margin:0 auto;padding:0 4% 40px}.article h1{font-size:clamp(25px,3.6vw,36px);letter-spacing:-1px;margin:26px 0 10px}.article h2{font-size:21px;margin:30px 0 8px}.article p,.article li{color:#3d4a4c;line-height:1.7;font-size:16px}.article table{border-collapse:collapse;width:100%;margin:14px 0}.article td,.article th{border:1px solid #d7dbd5;padding:8px;text-align:left;font-size:15px}.article th{background:#eef3ff}.cta{display:inline-block;margin:14px 0;background:#244fdf;color:white;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:600}.crumbs{font-size:13px;color:#5d686b;margin-top:22px}.crumbs a{color:#204ecb}.card-list a{display:block;padding:14px 0;border-bottom:1px solid #e0e3e2;color:#204ecb;text-decoration:none;font-weight:600}</style>
+</head>
+<body>
+<main>
+<header><span><i></i> Мерка</span><small>Инструменты для мастерской</small></header><nav class="tabs"><a href="../index.html">Линейный раскрой</a><a href="../fence.html">Штакетник</a><a href="index.html" aria-current="page">Статьи</a></nav>
+<article class="article">
+<p class="crumbs"><a href="../index.html">Мерка</a> / <a href="index.html">Статьи</a> / Раскрой труб и досок</p>
+
+<h1>Как рассчитать закупку труб и досок на несколько деталей</h1>
+<p>Перед закупкой материала важно понять три вещи: сколько деталей нужно, какой длины заготовки продаются и сколько материала съедает пропил. Ниже — пример расчёта, который можно повторить руками и проверить в калькуляторе «Мерка».</p>
+<h2>Пример</h2>
+<p>Нужно изготовить набор деталей для каркаса: 4 детали по 1800 мм, 3 по 1200 мм и 5 по 750 мм, всего 12 штук. Заготовка — 6000 мм. Ширина пропила — 3 мм.</p>
+<table><tr><th>Длина, мм</th><th>Количество</th><th>Суммарная длина, мм</th></tr>
+<tr><td>1800</td><td>4</td><td>7200</td></tr>
+<tr><td>1200</td><td>3</td><td>3600</td></tr>
+<tr><td>750</td><td>5</td><td>3750</td></tr>
+<tr><td><b>Итого</b></td><td><b>12</b></td><td><b>14550</b></td></tr></table>
+<p>Суммарная длина деталей — 14 550 мм, одна заготовка — 6000 мм. Формально хватает трёх заготовок (18 000 мм), но пропилы съедают часть материала. Делать 12 резов по 3 мм — это 36 мм потерь, а для деталей, которые упираются в торец, резов меньше.</p>
+<p>Раскрой получается таким: первая заготовка — 1800 + 1800 + 1800 + 1800 мм, вторая — 1800 + 1200 + 1200 + 1200 мм, третья — 750 × 5. Остаток последней заготовки — около 2235 мм, его можно пустить на другие проекты.</p>
+<h2>Правило для проверки</h2>
+<ol><li>Сложите все детали с учётом пропила: длина + ширина реза на каждой детали, кроме последней в заготовке.</li><li>Разделите сумму на длину заготовки и округлите вверх.</li><li>Проверьте расчёт в калькуляторе: там же видны карта раскроя и остатки.</li></ol>
+<h2>Что учесть перед закупкой</h2>
+<ul><li>Торцовку и дефектные концы: вычтите их из заготовки заранее.</li><li>Остатки на складе: учитывайте их отдельно, если они подходят по длине.</li><li>Стоимость: в калькуляторе указывайте цену за заготовку, а не за метр.</li></ul>
+<a class="cta" href="../index.html">Рассчитать раскрой</a>
+
+</article>
+</main>
+</body>
+</html>
+

@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Рассчитайте количество штакетин на пролёт и равные зазоры. Чертёж с размерами, координаты разметки и переход к раскрою досок.">
+<link rel="canonical" href="https://ksarion-ya.github.io/merka-tools/fence.html">
+<meta property="og:title" content="Калькулятор штакетника и зазоров — Мерка">
+<meta property="og:description" content="Рассчитайте количество штакетин на пролёт и равные зазоры. Чертёж с размерами, координаты разметки и переход к раскрою досок.">
+<title>Калькулятор штакетника и зазоров — Мерка</title>
+<style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f5f5ef;
+      color: #202727;
+      font:
+        16px "Segoe UI",
+        sans-serif;
+    }
+    main {
+      max-width: 1140px;
+      padding: 0 4%;
+      margin: auto;
+    }
+    header,
+    nav,
+    .line,
+    .stats {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    header {
+      padding: 22px 0;
+      border-bottom: 1px solid #d7dbd5;
+      font-size: 23px;
+      font-weight: 800;
+    }
+    i {
+      background: #234fdf;
+      display: inline-block;
+      width: 32px;
+      height: 23px;
+      vertical-align: middle;
+      border-radius: 4px;
+      background-image: repeating-linear-gradient(115deg, transparent 0 7px, #f5f5ef 7px 9px);
+    }
+    small,
+    label,
+    summary {
+      font-size: 14px;
+      font-weight: 500;
+      color: #5d686b;
+    }
+    h1 {
+      font-size: clamp(27px, 4vw, 42px);
+      letter-spacing: -1.5px;
+      margin: 28px 0 8px;
+    }
+    p {
+      color: #5b6567;
+      line-height: 1.55;
+      margin: 0 0 24px;
+    }
+    article {
+      display: grid;
+      grid-template-columns: 345px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    form,
+    section {
+      background: white;
+      border: 1px solid #dfe2db;
+      border-radius: 18px;
+      padding: 22px;
+      min-width: 0;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 0;
+    }
+    h3 {
+      font-size: 17px;
+      border-top: 1px solid #e0e3e2;
+      padding-top: 18px;
+      margin: 18px 0 10px;
+    }
+    input,
+    button {
+      border-radius: 9px;
+      font: inherit;
+      padding: 11px;
+      min-width: 0;
+    }
+    input {
+      border: 1px solid #cfd6d6;
+      width: 100%;
+      color: inherit;
+      background: #fafbf9;
+      margin-top: 5px;
+    }
+    button {
+      border: 0;
+      background: #edf2ff;
+      color: #204ecb;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover {
+      filter: brightness(0.94);
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      flex: 1;
+    }
+    .line > *:nth-child(2) {
+      flex: 0.55;
+    }
+    .line input {
+      flex: 1;
+    }
+    #parts button {
+      color: #6c7476;
+      background: transparent;
+      font-size: 20px;
+      padding: 7px;
+    }
+    #add,
+    form button[type="submit"] {
+      margin-top: 12px;
+      width: 100%;
+    }
+    form button[type="submit"] {
+      background: #244fdf;
+      color: white;
+      padding: 14px;
+      font-size: 16px;
+    }
+    .stats {
+      margin: 24px 0;
+      background: #eef3ff;
+      padding: 16px;
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+    .stats b {
+      display: block;
+      font-size: clamp(19px, 2vw, 27px);
+      margin-top: 4px;
+      color: #17399c;
+    }
+    .bar {
+      display: flex;
+      height: 42px;
+      margin: 9px 0 6px;
+      border-radius: 6px;
+      overflow: hidden;
+      background: repeating-linear-gradient(-45deg, #e3e6eb 0 4px, #f4f5f7 4px 8px);
+    }
+    .bar span {
+      background: #2855d9;
+      box-shadow: inset -1px 0 white;
+      color: white;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .bar span:nth-child(even) {
+      background: #4674f4;
+    }
+    .row {
+      margin: 20px 0;
+      break-inside: avoid;
+    }
+    .row small {
+      overflow-wrap: anywhere;
+    }
+    details {
+      margin: 24px 0 44px;
+    }
+    summary {
+      cursor: pointer;
+      color: #224bc6;
+    }
+    details p {
+      margin-top: 10px;
+    }
+    #error {
+      color: #af3016;
+    }
+    nav {
+      flex-wrap: wrap;
+    }
+    @media (max-width: 820px) {
+      article {
+        grid-template-columns: 1fr;
+      }
+      form,
+      section {
+        padding: 16px;
+      }
+      header small {
+        font-size: 12px;
+      }
+    }
+    @media print {
+      body {
+        background: white;
+      }
+      article {
+        display: block;
+      }
+      form,
+      button,
+      details,
+      header,
+      main > p {
+        display: none;
+      }
+      * {
+        print-color-adjust: exact;
+      }
+      section {
+        border: 0;
+        padding: 0;
+      }
+    }
+    .tabs {
+      justify-content: flex-start;
+      margin-top: 20px;
+      gap: 5px;
+    }
+    .tabs a {
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: #39475b;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .tabs a[aria-current] {
+      background: #202727;
+      color: white;
+    }
+    a {
+      color: #204ecb;
+    }
+    #scheme {
+      width: 100%;
+      display: block;
+      margin: 22px 0;
+    }
+    .stats small {
+      flex: 1;
+      min-width: 90px;
+    }
+    textarea {
+      width: 100%;
+    }
+    #marks {
+      max-height: 160px;
+      overflow: auto;
+      line-height: 1.7;
+    }
+    #transfer {
+      display: inline-block;
+      margin-top: 16px;
+    }
+    @media print {
+      .tabs,
+      #transfer {
+        display: none;
+      }
+      #marks {
+        max-height: none;
+        overflow: visible;
+      }
+    }
+    @media (max-width: 420px) {
+      .tabs a {
+        font-size: 13px;
+        padding: 9px;
+      }
+      header {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+<main>
+    <header>
+      <span><i></i> Мерка</span><small>Инструменты для мастерской</small>
+    </header>
+    <nav class="tabs">
+      <a href="index.html">Линейный раскрой</a><a href="fence.html" aria-current="page">Штакетник</a>
+    </nav>
+    <h1>Расчёт штакетника</h1>
+    <p>Подберите количество планок и одинаковый зазор по всей ширине пролёта.</p>
+    <article>
+      <form id="form">
+        <nav>
+          <h2>Один пролёт</h2>
+          <small>мм</small>
+        </nav>
+        <label
+          >Расстояние между столбами<input id="span" type="number" min="1" max="100000" required value="2400"
+        /></label>
+        <label>Ширина планки<input id="width" type="number" min="1" max="10000" required value="95" /></label>
+        <label>Зазор не более<input id="gap" type="number" min="0" max="10000" required value="40" /></label>
+        <label
+          >Высота планки<input id="height" type="number" min="1" max="100000" required value="1500"
+        /></label>
+        <label
+          >Одинаковых пролётов, шт.<input id="sections" type="number" min="1" max="1000" required value="3"
+        /></label>
+        <div role="alert" id="error"></div>
+        <button type="submit">Рассчитать →</button>
+      </form>
+      <section>
+        <nav>
+          <h2>Разметка пролёта</h2>
+          <button id="print">Печать / PDF</button>
+        </nav>
+        <div id="result" aria-live="polite"></div>
+      </section>
+    </article>
+    <details>
+      <summary>Как вычисляются размеры</summary>
+      <p>
+        Зазоры слева и справа у столбов такие же, как между соседними планками. Подбирается минимальное целое
+        число планок, при котором зазор не превышает заданный. Для N планок получается N + 1 промежуток. Зазор
+        = (ширина пролёта − N × ширина планки) / (N + 1). Чертёж схематичный. Координаты округлены до 0,1 мм
+        от левого края пролёта, чтобы погрешность не накапливалась. Высота не включает припуск. Расчёт
+        рассчитан на один ряд и до 500 планок в пролёте.
+      </p>
+    </details>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      fmt = (x) => x.toLocaleString("ru-RU", { maximumFractionDigits: 1 });
+    function fence(span, width, maxGap) {
+      const count = Math.max(1, Math.ceil((span - maxGap) / (width + maxGap)));
+      if (count * width > span)
+        throw Error("При таком зазоре планки не помещаются. Увеличьте зазор или уменьшите ширину планки.");
+      if (count > 500) throw Error("В одном пролёте допускается до 500 планок.");
+      const gap = (span - count * width) / (count + 1);
+      return { count, gap, marks: Array.from({ length: count }, (_, i) => gap + i * (gap + width)) };
+    }
+    function invalidate() {
+      $("error").textContent = "";
+      $("print").disabled = true;
+      $("result").textContent = "Нажмите «Рассчитать» для обновления схемы.";
+    }
+    function calculate() {
+      invalidate();
+      try {
+        const [span, width, maxGap, height, sections] = ["span", "width", "gap", "height", "sections"].map(
+          (id) => +$(id).value,
+        );
+        const { count, gap, marks } = fence(span, width, maxGap),
+          total = count * sections;
+        $("result").innerHTML =
+          `<div class="stats"><small>На пролёт<b>${count} шт.</b></small><small>Зазор<b>${fmt(gap)} мм</b></small><small>Всего<b>${fmt(total)} шт.</b></small></div>
+ <svg id="scheme" viewBox="0 0 600 225" role="img" aria-label="Схема пролёта"><path d="M30 75H570M30 155H570" stroke="#a7b6cf" stroke-width="14"/><path d="M18 10V185M582 10V185" stroke="#202727" stroke-width="24"/>
+ ${marks.map((x) => `<rect x="${30 + (x * 540) / span}" y="25" width="${(width * 540) / span}" height="150" rx="2" fill="#2855d9"/>`).join("")}
+ <path d="M30 190v12m0 -6H570m0 -6v12" stroke="#202727"/><text x="300" y="221" text-anchor="middle" font-size="20">${fmt(span)} мм</text></svg>
+ <p>${sections} прол. × ${count} шт. · Планка ${width} × ${height} мм<br>Общая длина: ${fmt((total * height) / 1000)} м</p>
+ <h3>Левые края планок, мм</h3><small>Отмеряйте от внутренней грани левого столба.</small><div id="marks">${marks.map(fmt).join(" · ")}</div>
+ ${total <= 500 ? `<a id="transfer" href="index.html?length=${height}&qty=${total}">Передать ${total} шт. в раскрой →</a>` : "<p>Для раскроя разделите заказ на партии до 500 деталей.</p>"}`;
+        $("print").disabled = false;
+      } catch (e) {
+        $("error").textContent = e.message;
+        $("result").textContent = "Проверьте размеры.";
+      }
+    }
+    $("form").oninput = invalidate;
+    $("form").onsubmit = (e) => {
+      e.preventDefault();
+      calculate();
+      if (innerWidth < 821 && !$("print").disabled) document.querySelector("section").scrollIntoView();
+    };
+    $("print").onclick = () => window.print();
+    calculate();
+  </script>
+</body>
+</html>
+

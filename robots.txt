@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ksarion-ya.github.io/merka-tools/sitemap.xml
