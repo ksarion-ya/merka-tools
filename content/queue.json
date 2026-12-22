@@ -6,7 +6,8 @@
   "date": "2026-12-22",
   "cta": "paint.html",
   "cta_text": "Рассчитать краску",
-  "status": "pending"
+  "status": "published",
+  "published_at": "2026-12-22"
  },
  {
   "slug": "concrete-strip-foundation",
