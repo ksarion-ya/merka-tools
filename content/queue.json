@@ -16,7 +16,8 @@
   "date": "2026-12-24",
   "cta": "concrete.html",
   "cta_text": "Рассчитать бетон",
-  "status": "pending"
+  "status": "published",
+  "published_at": "2026-12-24"
  },
  {
   "slug": "stairs-rise-and-run",
