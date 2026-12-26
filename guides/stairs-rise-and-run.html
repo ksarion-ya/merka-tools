@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Как выбрать высоту ступени, проступь и длину косоура для прямой лестницы.">
+<link rel="canonical" href="https://ksarion-ya.github.io/merka-tools/guides/stairs-rise-and-run.html">
+<meta property="og:title" content="Высота ступени и проступь: как рассчитать лестницу">
+<meta property="og:description" content="Как выбрать высоту ступени, проступь и длину косоура для прямой лестницы.">
+<title>Высота ступени и проступь: как рассчитать лестницу</title>
+<style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f5f5ef;
+      color: #202727;
+      font:
+        16px "Segoe UI",
+        sans-serif;
+    }
+    main {
+      max-width: 1140px;
+      padding: 0 4%;
+      margin: auto;
+    }
+    header,
+    nav,
+    .line,
+    .stats {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    header {
+      padding: 22px 0;
+      border-bottom: 1px solid #d7dbd5;
+      font-size: 23px;
+      font-weight: 800;
+    }
+    i {
+      background: #234fdf;
+      display: inline-block;
+      width: 32px;
+      height: 23px;
+      vertical-align: middle;
+      border-radius: 4px;
+      background-image: repeating-linear-gradient(115deg, transparent 0 7px, #f5f5ef 7px 9px);
+    }
+    small,
+    label,
+    summary {
+      font-size: 14px;
+      font-weight: 500;
+      color: #5d686b;
+    }
+    h1 {
+      font-size: clamp(27px, 4vw, 42px);
+      letter-spacing: -1.5px;
+      margin: 28px 0 8px;
+    }
+    p {
+      color: #5b6567;
+      line-height: 1.55;
+      margin: 0 0 24px;
+    }
+    article {
+      display: grid;
+      grid-template-columns: 345px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    form,
+    section {
+      background: white;
+      border: 1px solid #dfe2db;
+      border-radius: 18px;
+      padding: 22px;
+      min-width: 0;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 0;
+    }
+    h3 {
+      font-size: 17px;
+      border-top: 1px solid #e0e3e2;
+      padding-top: 18px;
+      margin: 18px 0 10px;
+    }
+    input,
+    button {
+      border-radius: 9px;
+      font: inherit;
+      padding: 11px;
+      min-width: 0;
+    }
+    input {
+      border: 1px solid #cfd6d6;
+      width: 100%;
+      color: inherit;
+      background: #fafbf9;
+      margin-top: 5px;
+    }
+    button {
+      border: 0;
+      background: #edf2ff;
+      color: #204ecb;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover {
+      filter: brightness(0.94);
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      flex: 1;
+    }
+    .line > *:nth-child(2) {
+      flex: 0.55;
+    }
+    .line input {
+      flex: 1;
+    }
+    #parts button {
+      color: #6c7476;
+      background: transparent;
+      font-size: 20px;
+      padding: 7px;
+    }
+    #add,
+    form button[type="submit"] {
+      margin-top: 12px;
+      width: 100%;
+    }
+    form button[type="submit"] {
+      background: #244fdf;
+      color: white;
+      padding: 14px;
+      font-size: 16px;
+    }
+    .stats {
+      margin: 24px 0;
+      background: #eef3ff;
+      padding: 16px;
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+    .stats b {
+      display: block;
+      font-size: clamp(19px, 2vw, 27px);
+      margin-top: 4px;
+      color: #17399c;
+    }
+    .bar {
+      display: flex;
+      height: 42px;
+      margin: 9px 0 6px;
+      border-radius: 6px;
+      overflow: hidden;
+      background: repeating-linear-gradient(-45deg, #e3e6eb 0 4px, #f4f5f7 4px 8px);
+    }
+    .bar span {
+      background: #2855d9;
+      box-shadow: inset -1px 0 white;
+      color: white;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .bar span:nth-child(even) {
+      background: #4674f4;
+    }
+    .row {
+      margin: 20px 0;
+      break-inside: avoid;
+    }
+    .row small {
+      overflow-wrap: anywhere;
+    }
+    details {
+      margin: 24px 0 44px;
+    }
+    summary {
+      cursor: pointer;
+      color: #224bc6;
+    }
+    details p {
+      margin-top: 10px;
+    }
+    #error {
+      color: #af3016;
+    }
+    nav {
+      flex-wrap: wrap;
+    }
+    @media (max-width: 820px) {
+      article {
+        grid-template-columns: 1fr;
+      }
+      form,
+      section {
+        padding: 16px;
+      }
+      header small {
+        font-size: 12px;
+      }
+    }
+    @media print {
+      body {
+        background: white;
+      }
+      article {
+        display: block;
+      }
+      form,
+      button,
+      details,
+      header,
+      main > p {
+        display: none;
+      }
+      * {
+        print-color-adjust: exact;
+      }
+      section {
+        border: 0;
+        padding: 0;
+      }
+    }
+    .tabs {
+      justify-content: flex-start;
+      margin-top: 20px;
+      gap: 5px;
+    }
+    .tabs a {
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: #39475b;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .tabs a[aria-current] {
+      background: #202727;
+      color: white;
+    }
+    a {
+      color: #204ecb;
+    }
+    #scheme {
+      width: 100%;
+      display: block;
+      margin: 22px 0;
+    }
+    .stats small {
+      flex: 1;
+      min-width: 90px;
+    }
+    textarea {
+      width: 100%;
+    }
+    #marks {
+      max-height: 160px;
+      overflow: auto;
+      line-height: 1.7;
+    }
+    #transfer {
+      display: inline-block;
+      margin-top: 16px;
+    }
+    @media print {
+      .tabs,
+      #transfer {
+        display: none;
+      }
+      #marks {
+        max-height: none;
+        overflow: visible;
+      }
+    }
+    @media (max-width: 420px) {
+      .tabs a {
+        font-size: 13px;
+        padding: 9px;
+      }
+      header {
+        flex-wrap: wrap;
+      }
+    }
+  .article{max-width:760px;margin:0 auto;padding:0 4% 40px}.article h1{font-size:clamp(25px,3.6vw,36px);letter-spacing:-1px;margin:26px 0 10px}.article h2{font-size:21px;margin:30px 0 8px}.article p,.article li{color:#3d4a4c;line-height:1.7;font-size:16px}.article table{border-collapse:collapse;width:100%;margin:14px 0}.article td,.article th{border:1px solid #d7dbd5;padding:8px;text-align:left;font-size:15px}.article th{background:#eef3ff}.cta{display:inline-block;margin:14px 0;background:#244fdf;color:white;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:600}.crumbs{font-size:13px;color:#5d686b;margin-top:22px}.crumbs a{color:#204ecb}.card-list a{display:block;padding:14px 0;border-bottom:1px solid #e0e3e2;color:#204ecb;text-decoration:none;font-weight:600}</style>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115197919', 'ym');
+
+    ym(115197919, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115197919" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<main>
+<header><span><i></i> Мерка</span><small>Инструменты для мастерской</small></header><nav class="tabs"><a href="../index.html">Линейный раскрой</a><a href="../fence.html">Штакетник</a><a href="index.html" aria-current="page">Статьи</a><a href="../print.html">3D-печать</a><a href="../tile.html">Плитка</a><a href="../paint.html">Расход краски</a><a href="../concrete.html">Объём бетона</a><a href="../wallpaper.html">Количество обоев</a><a href="sun.html">Солнце</a><a href="stairs.html">Калькулятор лестницы</a><a href="wood.html">Объём древесины</a><a href="cylinder.html">Объём бочки и ёмкости</a></nav>
+<article class="article">
+<p class="crumbs"><a href="../index.html">Мерка</a> / <a href="index.html">Статьи</a> / Высота ступени и проступь: как рассчитать лестницу</p>
+<h1>Высота ступени и проступь: как рассчитать лестницу</h1>
+<p>Лестница удобна, когда все ступени одинаковы по высоте и проступи. Ключевой расчёт — разделить общий подъём на число ступеней так, чтобы каждая была комфортной.</p>
+<h2>Пример</h2>
+<p>Подъём 2700 мм. Если максимальная высота ступени 190 мм, нужно 15 ступеней (2700 / 190 ≈ 14,2, округляем вверх). Высота каждой становится 180 мм. При проступи 270 мм горизонтальная длина лестницы составит 14 × 270 = 3780 мм, а косоур — √(2700² + 3780²) ≈ 4,65 м.</p>
+<h2>Правила</h2>
+<ul><li>Все ступени должны быть одинаковыми: разница даже в 5 мм опасна на спуске.</li><li>Комфортная ступень обычно 150–190 мм по высоте и 250–300 мм по проступи.</li><li>Перед закупкой материала проверьте требования нормативов для вашего типа здания.</li></ul>
+<a class="cta" href="../stairs.html">Рассчитать лестницу</a>
+</article>
+</main>
+<p style="text-align:center;font-size:13px;margin:24px 0"><a href="../policy.html" style="color:inherit">Политика конфиденциальности</a></p>
+</body>
+</html>
+

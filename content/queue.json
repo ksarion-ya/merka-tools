@@ -26,7 +26,8 @@
   "date": "2026-12-26",
   "cta": "stairs.html",
   "cta_text": "Рассчитать лестницу",
-  "status": "pending"
+  "status": "published",
+  "published_at": "2026-12-26"
  },
  {
   "slug": "wallpaper-repeat",
